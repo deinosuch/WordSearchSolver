@@ -1,0 +1,37 @@
+<div class="container">
+  <h1>{{ title() }}</h1>
+
+  <form (ngSubmit)="solve()" #form="ngForm">
+    <label for="grid">Word Search Grid:</label><br>
+    <textarea
+      id="grid"
+      name="grid"
+      [(ngModel)]="gridText"
+      rows="10"
+      cols="40"
+      placeholder="Enter the word search grid (one row per line without spaces between letters)"
+      required
+    ></textarea>
+
+    <br><br>
+
+    <label for="words">Words to Search:</label><br>
+    <textarea
+      id="words"
+      name="words"
+      [(ngModel)]="wordsText"
+      rows="6"
+      cols="40"
+      placeholder="Enter one word per line"
+      required
+    ></textarea>
+
+    <br><br>
+    <button type="submit">Solve</button>
+  </form>
+
+  <div *ngIf="result">
+    <h2>Results</h2>
+    <pre>{{ result }}</pre>
+  </div>
+</div>
